@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inflight-rl"
+version = "0.1.0"
+description = "In-Flight Weight Updates, Stale-KV Attention Shear, and Multi-Turn Agentic Coding RLVR on Native CUDA"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["rlvr", "agentic-rl", "in-flight-weight-updates", "kv-cache", "post-training", "pytorch", "fp8", "qwen3"]
+dependencies = [
+    "torch>=2.5.0",
+    "transformers>=5.0.0",
+    "peft>=0.14.0",
+    "datasets>=3.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mikezzb/inflight-rl"
+Repository = "https://github.com/mikezzb/inflight-rl"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+inflight-rl = "inflight_rl.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inflight_rl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
